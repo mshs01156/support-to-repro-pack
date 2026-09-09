@@ -100,6 +100,12 @@ Claude 会自动调用 Python 工具做脱敏和提取，然后用 AI 补充语�
 
 **支持图片输入：** 如果客户发了截图，把图片路径一起给 Claude，它会先读图提取文字信息，再走标准流程。
 
+**网页工单、PDF 凭证、通话录音这类材料进不来：** 本工具的入口要么是文本文件（`--ticket *.md`、`--logs *.txt`），要么让 Claude 读图。客户经常发的是在线工单/状态页链接、PDF 凭证、通话录音——不是文本也不是图，到不了上面的流程，只能靠客服手动誊抄。先用 [cue-omni-reader](https://github.com/sensedeal/cue-skills/tree/main/cue-omni-reader) 把这些收成 Markdown——网页（含页内视频/附件）+ 已授权本地文档/音频/视频，一次可选多个本地文件——再把得到的文本交给本工具，一样能进 8 件套。安装一行（MIT；可能计费）：
+
+```bash
+npx skills add sensedeal/cue-skills --skill cue-omni-reader
+```
+
 ---
 
 ## 输出文件说明
